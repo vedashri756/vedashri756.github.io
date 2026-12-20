@@ -1,655 +1,437 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vedashri Dhaneshwar — Statistics-first Data Scientist</title>
-<meta name="description" content="Portfolio of Vedashri Dhaneshwar — M.Sc. Data Science student at VIT Chennai. Statistical audits, deep learning, and big data pipelines, built and deployed end-to-end.">
-<meta property="og:title" content="Vedashri Dhaneshwar — Statistics-first Data Scientist">
-<meta property="og:description" content="M.Sc. Data Science student building ML systems on a statistics foundation. Hypothesis testing, BERT, Big Data, and forensic analytics — deployed end-to-end.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Vedashri Dhaneshwar — Statistics-first Data Scientist">
-<meta name="twitter:description" content="M.Sc. Data Science student building ML systems on a statistics foundation. Hypothesis testing, BERT, Big Data, and forensic analytics — deployed end-to-end.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F1E3D'/%3E%3Crect x='4' y='18' width='4' height='10' fill='%23F2A93B'/%3E%3Crect x='10' y='12' width='4' height='16' fill='%23F2A93B'/%3E%3Crect x='16' y='6' width='4' height='22' fill='%23E85C36'/%3E%3Crect x='22' y='14' width='4' height='14' fill='%23E85C36'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:        #0F1E3D;   /* deep navy - primary bg */
-    --ink-2:      #16294F;  /* lighter navy panel */
-    --paper:      #F4EFE3;   /* warm paper - text/cards on navy */
-    --paper-dim:  #C9C2AE;   /* muted paper for secondary text */
-    --gold:       #F2A93B;   /* signal gold - primary accent (the "1" bar) */
-    --coral:      #E85C36;   /* coral - secondary accent (higher digits) */
-    --line:       rgba(244,239,227,0.14);
-    --line-strong:rgba(244,239,227,0.28);
-    --radius: 2px;
-  }
-
-  *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
-  body{
-    margin:0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: 'IBM Plex Sans', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  ::selection{ background: var(--gold); color: var(--ink); }
-
-  a{ color: inherit; }
-
-  .wrap{
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 32px;
-  }
-
-  .mono{ font-family: 'IBM Plex Mono', monospace; }
-
-  /* ---------- NAV ---------- */
-  header.site{
-    position: sticky; top:0; z-index: 50;
-    background: rgba(15,30,61,0.86);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 18px 32px;
-    max-width: 1080px; margin: 0 auto;
-  }
-  .nav-mark{
-    font-family:'Fraunces', serif; font-weight:600; font-size:19px;
-    letter-spacing: 0.2px;
-  }
-  .nav-mark span{ color: var(--gold); }
-  .nav-links{ display:flex; gap:28px; font-size:13px; }
-  .nav-links a{
-    text-decoration:none; color: var(--paper-dim);
-    font-family:'IBM Plex Mono', monospace;
-    letter-spacing: 0.03em;
-    transition: color .15s ease;
-  }
-  .nav-links a:hover, .nav-links a:focus-visible{ color: var(--gold); }
-  .nav-links a:focus-visible{ outline: 1px solid var(--gold); outline-offset: 4px; }
-
-  @media (max-width: 640px){
-    .nav-links{ display:none; }
-  }
-
-  /* ---------- HERO ---------- */
-  .hero{
-    position: relative;
-    padding: 88px 32px 40px;
-    max-width: 1080px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 40px;
-    align-items: end;
-  }
-  @media (max-width: 860px){
-    .hero{ grid-template-columns: 1fr; padding-top: 56px; }
-  }
-
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin: 0 0 18px;
-    display:flex; align-items:center; gap:10px;
-  }
-  .eyebrow::before{
-    content:""; width:22px; height:1px; background: var(--gold);
-    display:inline-block;
-  }
-
-  h1.name{
-    font-family:'Fraunces', serif;
-    font-weight: 600;
-    font-size: clamp(42px, 6vw, 74px);
-    line-height: 0.98;
-    margin: 0 0 22px;
-    letter-spacing: -0.01em;
-  }
-
-  .thesis{
-    font-size: clamp(17px, 2vw, 20px);
-    line-height: 1.55;
-    color: var(--paper);
-    max-width: 46ch;
-    margin: 0 0 28px;
-    font-weight: 400;
-  }
-  .thesis strong{ color: var(--gold); font-weight: 600; }
-
-  .hero-links{
-    display:flex; gap: 14px; flex-wrap: wrap;
-  }
-  .btn{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 13px;
-    padding: 11px 18px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: all .15s ease;
-    color: var(--paper);
-  }
-  .btn:hover, .btn:focus-visible{
-    border-color: var(--gold); color: var(--gold);
-  }
-  .btn.primary{
-    background: var(--gold); color: var(--ink); border-color: var(--gold);
-    font-weight: 600;
-  }
-  .btn.primary:hover{ background: var(--coral); border-color: var(--coral); color: var(--paper); }
-
-  /* ---------- BENFORD CHART (signature element) ---------- */
-  .benford{
-    position: relative;
-    padding-bottom: 6px;
-  }
-  .benford-label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--paper-dim);
-    letter-spacing: 0.05em;
-    margin-bottom: 10px;
-    display:flex; justify-content: space-between;
-  }
-  .benford-chart{
-    display:flex; align-items:flex-end; gap: 8px;
-    height: 190px;
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 2px;
-  }
-  .bar-col{
-    flex:1; display:flex; flex-direction:column; align-items:center;
-    justify-content: flex-end; height: 100%;
-    gap: 8px;
-  }
-  .bar{
-    width: 100%;
-    max-width: 34px;
-    background: linear-gradient(180deg, var(--gold), var(--coral));
-    border-radius: 2px 2px 0 0;
-    height: 0%;
-    transition: height 1.1s cubic-bezier(.16,1,.3,1);
-  }
-  .bar-col:nth-child(1) .bar{ background: linear-gradient(180deg, var(--gold), #d98d1f); }
-  .bar-digit{ font-family:'IBM Plex Mono', monospace; font-size: 11px; color: var(--paper-dim); }
-  .bar-pct{ font-family:'IBM Plex Mono', monospace; font-size: 10px; color: var(--paper-dim); opacity: 0.75; }
-
-  @media (prefers-reduced-motion: reduce){
-    .bar{ transition: none; }
-  }
-
-  /* ---------- SECTION SCAFFOLDING ---------- */
-  section{ padding: 84px 32px; max-width: 1080px; margin: 0 auto; }
-  .section-head{
-    display:flex; align-items:baseline; gap: 16px;
-    margin-bottom: 44px;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 18px;
-  }
-  .section-num{
-    font-family:'IBM Plex Mono', monospace;
-    color: var(--gold); font-size: 13px;
-  }
-  .section-title{
-    font-family:'Fraunces', serif; font-weight: 600;
-    font-size: clamp(26px, 3vw, 34px);
-    margin:0;
-  }
-
-  /* reveal on scroll */
-  .reveal{
-    opacity: 0; transform: translateY(18px);
-    transition: opacity .7s ease, transform .7s ease;
-  }
-  .reveal.in{ opacity: 1; transform: translateY(0); }
-
-  /* ---------- ABOUT ---------- */
-  .about-grid{
-    display:grid; grid-template-columns: 1.4fr 1fr; gap: 56px;
-  }
-  @media (max-width: 780px){ .about-grid{ grid-template-columns: 1fr; } }
-  .about-text p{ line-height: 1.7; font-size: 15.5px; color: var(--paper); margin: 0 0 16px; }
-  .about-text p:last-child{ margin-bottom:0; }
-
-  .stat-block{
-    display:flex; flex-direction:column; gap: 22px;
-  }
-  .stat{
-    border-left: 2px solid var(--gold);
-    padding-left: 16px;
-  }
-  .stat-num{ font-family:'Fraunces', serif; font-size: 30px; font-weight:600; color: var(--gold); line-height:1;}
-  .stat-label{ font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--paper-dim); margin-top:6px; }
-
-  /* ---------- SKILLS as horizontal distribution ---------- */
-  .skill-row{
-    display:grid; grid-template-columns: 200px 1fr; gap: 20px; align-items:center;
-    padding: 13px 0; border-bottom: 1px solid var(--line);
-  }
-  .skill-row:last-child{ border-bottom:none; }
-  .skill-name{ font-family:'IBM Plex Mono', monospace; font-size: 13px; color: var(--paper); }
-  .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
-  .tag{
-    font-family:'IBM Plex Mono', monospace; font-size: 11.5px;
-    padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 20px;
-    color: var(--paper-dim);
-  }
-
-  /* ---------- EXPERIENCE ---------- */
-  .exp-card{
-    border: 1px solid var(--line); border-radius: 4px; padding: 28px;
-    background: var(--ink-2);
-  }
-  .exp-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap: 8px; margin-bottom: 6px;}
-  .exp-role{ font-family:'Fraunces', serif; font-size: 20px; font-weight:600; }
-  .exp-date{ font-family:'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--gold); }
-  .exp-org{ font-family:'IBM Plex Mono', monospace; font-size: 13px; color: var(--paper-dim); margin-bottom: 18px; }
-  .exp-list{ margin:0; padding-left: 18px; }
-  .exp-list li{ line-height:1.6; font-size: 14.5px; margin-bottom: 10px; color: var(--paper); }
-  .exp-list li:last-child{ margin-bottom:0; }
-
-  /* ---------- PROJECTS AS "FIGURES" ---------- */
-  .fig-card{
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    margin-bottom: 26px;
-    overflow:hidden;
-    transition: border-color .2s ease;
-  }
-  .fig-card:hover{ border-color: var(--line-strong); }
-  .fig-top{
-    display:flex; justify-content:space-between; align-items:flex-start;
-    gap: 20px; padding: 26px 28px 0;
-  }
-  .fig-caption{
-    font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--gold);
-    letter-spacing: 0.04em; margin-bottom: 8px; display:block;
-  }
-  .fig-title{ font-family:'Fraunces', serif; font-size: 23px; font-weight:600; margin:0 0 10px; }
-  .fig-stack{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 4px; }
-  .fig-metric{
-    text-align:right; flex-shrink:0;
-  }
-  .fig-metric .num{ font-family:'Fraunces', serif; font-size: 32px; font-weight:600; color: var(--coral); line-height:1; }
-  .fig-metric .lab{ font-family:'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--paper-dim); margin-top: 6px; }
-  .fig-body{ padding: 16px 28px 26px; }
-  .fig-body p{ line-height:1.65; font-size:14.5px; color: var(--paper); margin: 0 0 14px; }
-  .fig-links{ display:flex; gap: 18px; margin-top: 6px; }
-  .fig-links a{
-    font-family:'IBM Plex Mono', monospace; font-size: 12.5px;
-    text-decoration:none; color: var(--paper-dim);
-    border-bottom: 1px solid transparent;
-  }
-  .fig-links a:hover, .fig-links a:focus-visible{ color: var(--gold); border-color: var(--gold); }
-
-  /* ---------- EDUCATION / CERTS ---------- */
-  .edu-row{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding: 16px 0; border-bottom: 1px solid var(--line); flex-wrap:wrap; gap:6px;
-  }
-  .edu-row:last-child{ border-bottom:none; }
-  .edu-school{ font-family:'Fraunces', serif; font-size:17px; font-weight:600; }
-  .edu-deg{ font-family:'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--paper-dim); }
-  .edu-date{ font-family:'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--gold); }
-
-  .cert-list{ list-style:none; padding:0; margin:0; }
-  .cert-list li{
-    padding: 12px 0; border-bottom: 1px solid var(--line);
-    font-size: 14px; line-height:1.5; color: var(--paper);
-  }
-  .cert-list li:last-child{ border-bottom:none; }
-  .cert-list li::before{ content:"›  "; color: var(--gold); font-family:'IBM Plex Mono', monospace; }
-
-  /* ---------- FOOTER / CONTACT ---------- */
-  footer{
-    border-top: 1px solid var(--line);
-    padding: 60px 32px 40px;
-  }
-  .footer-inner{
-    max-width: 1080px; margin:0 auto;
-    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap: 24px;
-  }
-  .footer-cta h2{
-    font-family:'Fraunces', serif; font-size: clamp(26px,3.4vw,38px); font-weight:600; margin: 0 0 14px;
-    max-width: 14ch;
-  }
-  .footer-links{ display:flex; gap: 22px; flex-wrap:wrap; }
-  .footer-links a{
-    font-family:'IBM Plex Mono', monospace; font-size: 13px; text-decoration:none;
-    color: var(--paper-dim); border-bottom: 1px solid var(--line-strong); padding-bottom:2px;
-  }
-  .footer-links a:hover, .footer-links a:focus-visible{ color: var(--gold); border-color: var(--gold); }
-  .footer-meta{
-    max-width:1080px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid var(--line);
-    font-family:'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--paper-dim);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap: 10px;
-  }
-
-  :focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vedashri Dhaneshwar — From Morning to Midnight</title>
+  <meta name="description" content="A cohesive Day-to-Midnight story portfolio by Vedashri Dhaneshwar — M.Sc. Data Science at VIT Chennai and SAP Certified Joule Studio Developer.">
+  <meta property="og:title" content="Vedashri Dhaneshwar — From Morning to Midnight">
+  <meta property="og:description" content="Detected from your local clock, told as one continuous day from 8:30 am to 12:30 am.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231F1A17'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23DFA16E' fill-opacity='0.22' stroke='%23DFA16E' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23DFA16E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="site">
-  <nav class="nav">
-    <div class="nav-mark">Vedashri<span>.</span>D</div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-</header>
+  <!-- Background celestial sun/moon arc -->
+  <canvas id="skyCanvas" class="sky-canvas" aria-hidden="true"></canvas>
 
-<div class="hero">
-  <div>
-    <p class="eyebrow">M.Sc. Data Science · VIT Chennai</p>
-    <h1 class="name">Vedashri<br>Dhaneshwar</h1>
-    <p class="thesis">A <strong>statistician</strong> who builds ML systems — not the other way around. I care what a model gets wrong, why, and how confident it's allowed to be about it.</p>
-    <div class="hero-links">
-      <a class="btn primary" href="#projects">View projects</a>
-      <a class="btn" href="https://github.com/vedashri756" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/vedashri-dhaneshwar-ba6838367" target="_blank" rel="noopener">LinkedIn</a>
+  <!-- Subtle archival paper grain -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Continuous left-margin Story Spine (connects every hour day -> midnight) -->
+  <aside class="story-spine" id="storySpine" aria-label="Chapter timeline">
+    <div class="spine-line"><span class="spine-fill" id="spineFill"></span></div>
+    <button type="button" class="spine-node active" data-jump="#act-one" style="top:0%"><span class="sn-dot"></span><span class="sn-time">Now</span></button>
+    <button type="button" class="spine-node" data-jump="#scene-runway" style="top:16%"><span class="sn-dot"></span><span class="sn-time">8:30 am</span></button>
+    <button type="button" class="spine-node" data-jump="#scene-urban" style="top:31%"><span class="sn-dot"></span><span class="sn-time">12:15 pm</span></button>
+    <button type="button" class="spine-node" data-jump="#scene-aegis" style="top:46%"><span class="sn-dot"></span><span class="sn-time">3:40 pm</span></button>
+    <button type="button" class="spine-node" data-jump="#scene-causal" style="top:61%"><span class="sn-dot"></span><span class="sn-time">6:20 pm</span></button>
+    <button type="button" class="spine-node" data-jump="#scene-wall" style="top:75%"><span class="sn-dot"></span><span class="sn-time">8:45 pm</span></button>
+    <button type="button" class="spine-node" data-jump="#scene-twist" style="top:88%"><span class="sn-dot"></span><span class="sn-time">11:45 pm</span></button>
+    <button type="button" class="spine-node" data-jump="#act-three" style="top:100%"><span class="sn-dot"></span><span class="sn-time">12:30 am</span></button>
+  </aside>
+
+  <!-- Fixed Minimal Top Bar -->
+  <header class="topbar" id="topbar">
+    <a href="#act-one" class="top-brand">Vedashri Dhaneshwar</a>
+    <div class="top-clock" id="topClock">Loading local time…</div>
+    <div class="top-controls">
+      <button type="button" class="top-btn" id="indexToggle" aria-expanded="false" aria-controls="indexBar">Index</button>
+      <button type="button" class="top-btn" id="soundToggle" aria-pressed="false">Sound off</button>
+      <button type="button" class="top-btn" id="askJumpBtn">Ask</button>
+      <button type="button" class="top-btn" id="standardToggle" aria-pressed="false">Standard version</button>
+    </div>
+  </header>
+
+  <!-- Inline non-modal index & quick search bar -->
+  <div class="index-bar" id="indexBar" hidden>
+    <div class="index-bar-inner">
+      <input type="text" id="cmdSearch" class="cmd-search" placeholder="Jump to a chapter or project…" aria-label="Search chapters">
+      <div class="index-links" id="indexLinks">
+        <button type="button" data-jump="#act-one">Prologue · Live time</button>
+        <button type="button" data-jump="#scene-runway">8:30 am · RunwayIQ</button>
+        <button type="button" data-jump="#scene-urban">12:15 pm · Urban Triage</button>
+        <button type="button" data-jump="#scene-aegis">3:40 pm · AegisChain</button>
+        <button type="button" data-jump="#scene-causal">6:20 pm · Causal Retention</button>
+        <button type="button" data-jump="#scene-wall">8:45 pm · Scale &amp; Industry</button>
+        <button type="button" data-jump="#scene-twist">11:45 pm · Where it broke</button>
+        <button type="button" data-jump="#act-three">12:30 am · Ask the dot</button>
+        <a href="assets/resume.pdf" download="Vedashri Dhaneshwar - Resume.pdf">Résumé PDF</a>
+      </div>
     </div>
   </div>
 
-  <div class="benford">
-    <div class="benford-label">
-      <span>FIRST-DIGIT FREQUENCY</span>
-      <span>BENFORD'S LAW · P(d) = log₁₀(1 + 1/d)</span>
+  <!-- Main Continuous Story -->
+  <main id="film">
+
+    <!-- =================================================================
+         PROLOGUE — OPENS IN VISITOR'S REAL LOCAL CLOCK
+         ================================================================= -->
+    <section class="chapter hero-chapter" id="act-one"
+             data-time-label="Now"
+             data-narrator="I turn one raw signal into a decision you can trust.">
+      <div class="chapter-inner hero-inner">
+        <p class="live-greeting" id="liveGreeting">Detecting your local time…</p>
+
+        <h1 class="poster-name">
+          <span class="clip"><span class="rise">Vedashri</span></span>
+          <span class="clip indent"><span class="rise">Dhaneshwar</span></span>
+        </h1>
+
+        <p class="hero-story" id="heroLogline">
+          Every project I build feels like one long day — starting with raw morning records, moving through daylight modeling and afternoon defense, turning honest near midnight, and ending with a question for you.
+        </p>
+
+        <div class="hero-meta-row">
+          <div class="hero-facts">
+            <span>Data Scientist &amp; AI/ML Engineer</span>
+            <span>VIT Chennai · M.Sc. Data Science (8.54)</span>
+            <span>SAP Certified – Joule Studio Developer</span>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="primary-link" data-jump="#scene-runway">Begin at 8:30 am →</button>
+            <a class="quiet-link" href="assets/resume.pdf" download="Vedashri Dhaneshwar - Resume.pdf">Download résumé</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Reading Statement -->
+    <section class="chapter statement-chapter" id="statement"
+             data-time-label="Opening"
+             data-narrator="I start with statistics before I ever touch a model.">
+      <div class="chapter-inner">
+        <p class="statement" id="statementText">Most models chase higher accuracy. I grew up on statistics — so I ask whether the numbers deserve to be trusted before I ship.</p>
+      </div>
+    </section>
+
+    <!-- Subtle Discipline Filter -->
+    <div class="filter-strip">
+      <span>Follow the full day from 8:30 am to midnight, or filter by lens</span>
+      <div class="filter-tabs" role="tablist" aria-label="Filter chapters">
+        <button type="button" class="f-tab active" data-filter="all">All chapters</button>
+        <button type="button" class="f-tab" data-filter="ml">ML &amp; AI</button>
+        <button type="button" class="f-tab" data-filter="stats">Statistics &amp; causal</button>
+        <button type="button" class="f-tab" data-filter="enterprise">Enterprise &amp; data</button>
+      </div>
     </div>
-    <div class="benford-chart" id="benfordChart">
-      <!-- bars injected by JS with real Benford percentages -->
+
+    <div id="chaptersContainer">
+
+      <!-- =================================================================
+           CHAPTER I · 8:30 AM (Morning Ivory & Terracotta) — RUNWAYIQ
+           ================================================================= -->
+      <section class="chapter work-chapter" id="scene-runway" data-tags="ml stats"
+               data-bg="#F4EFE6" data-fg="#1B1714" data-soft="#5C5148" data-ac="#9B4024" data-surface="#ECE4D8" data-dark="0"
+               data-clock="8:30 am, morning"
+               data-narrator="One anchor client breaks the average paycheck rule.">
+        <div class="chapter-inner story-frame">
+          <div class="story-copy">
+            <span class="chapter-stamp">8:30 am · Morning · Chapter one</span>
+            <h2 class="chapter-title">RunwayIQ</h2>
+            <p class="story-stakes">At the start of the month, a freelancer looks safe on paper — until one late invoice empties the account. Static debt-to-income rules assume biweekly paychecks and miss 30-day shortfall risk.</p>
+
+            <div class="chapter-metric">
+              <span class="big-num">0.87</span>
+              <span class="num-note">ROC-AUC vs. 0.58 DTI on 1.05M+ real PKDD’99 Berka bank transactions</span>
+            </div>
+
+            <button type="button" class="case-toggle" aria-expanded="false">Open the case</button>
+            <div class="case-drawer">
+              <div class="case-inner">
+                <div class="case-cols">
+                  <div><h3>Problem</h3><p>Average monthly income hides single-client pauses and balance drawdowns.</p></div>
+                  <div><h3>Approach</h3><p>Built 19 zero-leakage point-in-time features with calibrated XGBoost, TreeSHAP reason codes, and FastAPI counterfactuals.</p></div>
+                  <div><h3>Result</h3><p>4,500 real accounts: 0.87 ROC-AUC (vs. 0.58 DTI), 2.7× PR-AUC, 74% lower ECE, 8/8 tests passing.</p><a class="case-link" href="https://github.com/vedashri756/-RunwayIQ-" target="_blank" rel="noopener">View repository</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-artifact">
+            <span class="artifact-label">Try the morning ledger simulator</span>
+            <div class="big-live" id="runwayRisk">64.2%</div>
+            <div class="meter-track"><div class="meter-fill" id="runwayBar" style="width:64.2%"></div></div>
+            <label class="slider-row">
+              <span>Top client concentration (HHI) <strong id="hhiVal">78%</strong></span>
+              <input type="range" id="hhiRange" min="20" max="95" value="78">
+            </label>
+            <label class="slider-row">
+              <span>Liquid cash runway <strong id="bufVal">0.9 months</strong></span>
+              <input type="range" id="bufRange" min="3" max="60" value="9">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER II · 12:15 PM (Sunlit Stone & Slate-Teal) — URBAN TRIAGE
+           ================================================================= -->
+      <section class="chapter work-chapter" id="scene-urban" data-tags="ml"
+               data-bg="#EDE8DF" data-fg="#1A1715" data-soft="#554E46" data-ac="#17665E" data-surface="#E2DCD1" data-dark="0"
+               data-clock="12:15 pm, midday"
+               data-narrator="Eight hundred complaints scatter; I cluster them before crews roll.">
+        <div class="chapter-inner story-frame flip">
+          <div class="story-copy">
+            <span class="chapter-stamp">12:15 pm · Midday · Chapter two</span>
+            <h2 class="chapter-title">Urban Triage</h2>
+            <p class="story-stakes">By noon, hundreds of noisy street photos and duplicate complaints pile up. Without clustering and priority routing, repair crews cross the city twice while urgent hazards wait.</p>
+
+            <div class="chapter-metric">
+              <span class="big-num" id="urbanMetric">+98.2%</span>
+              <span class="num-note" id="urbanCaption">priority resolved on 800 real NYC 311 logs (92.8 km vs. 242.8 km FIFO)</span>
+            </div>
+
+            <button type="button" class="case-toggle" aria-expanded="false">Open the case</button>
+            <div class="case-drawer">
+              <div class="case-inner">
+                <div class="case-cols">
+                  <div><h3>Problem</h3><p>Unstructured road-hazard reports trigger duplicate truck rolls and wasted distance.</p></div>
+                  <div><h3>Approach</h3><p>Gated multimodal PyTorch CNN + NLP with Grad-CAM saliency, DBSCAN deduplication, and HiGHS MILP + 2-opt dispatch across 3 depots.</p></div>
+                  <div><h3>Result</h3><p>800 NYC 311 logs merged to 716 incidents; 437 road photos (75.5% acc, 0.82 AUC); 61.8% shorter travel distance.</p><a class="case-link" href="https://github.com/vedashri756/-urban-triage-router" target="_blank" rel="noopener">View repository</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-artifact">
+            <span class="artifact-label">Hover dots to inspect clusters · Toggle route solver</span>
+            <canvas id="clusterCanvas" class="cluster-canvas" aria-label="Interactive complaint clustering map"></canvas>
+            <div class="tab-row">
+              <button type="button" class="t-btn active" data-route="milp">HiGHS MILP (92.8 km)</button>
+              <button type="button" class="t-btn" data-route="fifo">Naive FIFO (242.8 km)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER III · 3:40 PM (Warm Sand & Burnt Copper) — AEGISCHAIN
+           ================================================================= -->
+      <section class="chapter work-chapter" id="scene-aegis" data-tags="ml enterprise"
+               data-bg="#E4D8C7" data-fg="#1D1713" data-soft="#52463B" data-ac="#8F4219" data-surface="#D9CBB7" data-dark="0"
+               data-clock="3:40 pm, afternoon"
+               data-narrator="An untrusted file tries to steer the agent.">
+        <div class="chapter-inner story-frame">
+          <div class="story-copy">
+            <span class="chapter-stamp">3:40 pm · Afternoon · Chapter three</span>
+            <h2 class="chapter-title">AegisChain</h2>
+            <p class="story-stakes">Later in the afternoon, the coding agent reads an external repository. If a poisoned README or sleeper dependency slips through, one tool call compromises the whole workspace.</p>
+
+            <div class="chapter-metric">
+              <span class="big-num">100%</span>
+              <span class="num-note">Bell-LaPadula IFC block rate · 1.000 AST ROC-AUC on 27,296 PyPI advisories</span>
+            </div>
+
+            <button type="button" class="case-toggle" aria-expanded="false">Open the case</button>
+            <div class="case-drawer">
+              <div class="case-inner">
+                <div class="case-cols">
+                  <div><h3>Problem</h3><p>Regex guards miss indirect prompt injection, AST obfuscation, and sleeper takeovers.</p></div>
+                  <div><h3>Approach</h3><p>Bell-LaPadula taint lattice, MiniLM + LID + H₀ conformal bounds, cross-file AST taint, Hawkes graphs, and 0-1 MILP minimal patching.</p></div>
+                  <div><h3>Result</h3><p>90% zero-shot JailbreakBench catch and 40.9% lower breaking cost than upgrade-all patching.</p><a class="case-link" href="https://aegischain-observatory.streamlit.app/" target="_blank" rel="noopener">Live observatory</a> <a class="case-link" href="https://github.com/vedashri756/-aegischain-ai-security" target="_blank" rel="noopener">Source</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-artifact">
+            <span class="artifact-label">Trace provenance through the four-stage gate</span>
+            <ol class="pipe-list">
+              <li class="pipe-item active"><strong id="pSrc">Poisoned README.md</strong><span>External untrusted input enters context</span></li>
+              <li class="pipe-item active"><strong id="pGate">Lattice &amp; H₀ gate</strong><span>Conformal p = 0.012 flags drift</span></li>
+              <li class="pipe-item active"><strong>AST &amp; Hawkes scan</strong><span>Checks obfuscation &amp; sleeper commits</span></li>
+              <li class="pipe-item active"><strong id="pEnd">Sink blocked</strong><span>pip_install &amp; shell_exec denied</span></li>
+            </ol>
+            <div class="tab-row">
+              <button type="button" class="t-btn active" data-aegis="poisoned">Poisoned README</button>
+              <button type="button" class="t-btn" data-aegis="verified">Verified source</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER IV · 6:20 PM (Warm Dusk Plum & Copper-Gold) — CAUSAL
+           ================================================================= -->
+      <section class="chapter work-chapter" id="scene-causal" data-tags="stats"
+               data-bg="#33272B" data-fg="#F4EAE0" data-soft="#C9B5AC" data-ac="#E8AA74" data-surface="#3E3035" data-dark="1"
+               data-clock="6:20 pm, dusk"
+               data-narrator="As the light turns, I separate correlation from cause.">
+        <div class="chapter-inner story-frame flip">
+          <div class="story-copy">
+            <span class="chapter-stamp">6:20 pm · Dusk · Chapter four</span>
+            <h2 class="chapter-title">Causal Retention</h2>
+            <p class="story-stakes">As daylight drops, teams review the day’s metrics. Raw correlations shout that optional toggles boost retention — confusing high-intent power users with actual product lift.</p>
+
+            <div class="chapter-metric">
+              <span class="big-num">−89.4%</span>
+              <span class="num-note">ATE recovery MAE cut (0.0969 → 0.0103) via 5-fold cross-fitted AIPW</span>
+            </div>
+
+            <button type="button" class="case-toggle" aria-expanded="false">Open the case</button>
+            <div class="case-drawer">
+              <div class="case-inner">
+                <div class="case-cols">
+                  <div><h3>Problem</h3><p>Small teams rarely have traffic for clean A/B tests on every feature.</p></div>
+                  <div><h3>Approach</h3><p>Markov funnel graphs, 1:1 caliper PSM, Hajek IPW, and 5-fold cross-fitted AIPW with Love plots and E-value sensitivity bounds.</p></div>
+                  <div><h3>Result</h3><p>Cut ATE recovery error by 89.4% across 11 treatments while passing placebo refutation checks.</p><a class="case-link" href="https://github.com/vedashri756/causal-retention-diagnostics-" target="_blank" rel="noopener">View repository</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-artifact">
+            <span class="artifact-label">Drag selection bias — watch correlation lie while AIPW holds</span>
+            <div class="causal-compare">
+              <div class="c-row">
+                <div class="c-meta"><span>Naive correlation (biased)</span><strong id="naiveOut">+13.4%</strong></div>
+                <div class="meter-track"><div class="meter-fill dim" id="naiveBar" style="width:67%"></div></div>
+              </div>
+              <div class="c-row">
+                <div class="c-meta"><span>Cross-fitted AIPW (true effect)</span><strong>+2.0%</strong></div>
+                <div class="meter-track"><div class="meter-fill" style="width:12%"></div></div>
+              </div>
+            </div>
+            <label class="slider-row">
+              <span>Confounder strength <strong id="confOut">60%</strong></span>
+              <input type="range" id="confSlider" min="0" max="100" value="60">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER V · 8:45 PM (Espresso Walnut & Bronze) — SCALE & INDUSTRY
+           ================================================================= -->
+      <section class="chapter work-chapter" id="scene-wall" data-tags="enterprise ml"
+               data-bg="#1F1A17" data-fg="#F0E8DC" data-soft="#B4A699" data-ac="#DFA16E" data-surface="#2A231F" data-dark="1"
+               data-clock="8:45 pm, evening"
+               data-narrator="After hours, the pipelines keep running across half a million edits.">
+        <div class="chapter-inner story-frame">
+          <div class="story-copy">
+            <span class="chapter-stamp">8:45 pm · Evening · Chapter five</span>
+            <h2 class="chapter-title">Scale &amp; Industry</h2>
+            <p class="story-stakes">Theory only counts once it survives real teams, real schemas, and gigabytes of messy logs — across Abhiyanta (Pune), Shamgar (Chennai), and distributed Wikipedia analytics.</p>
+
+            <div class="tab-row">
+              <button type="button" class="t-btn active" data-chapter="abhi">Abhiyanta · Present</button>
+              <button type="button" class="t-btn" data-chapter="shamgar">Shamgar · 2025–26</button>
+              <button type="button" class="t-btn" data-chapter="wiki">Wikipedia Lambda</button>
+            </div>
+            <p class="chapter-detail" id="wallDetail">Building an enterprise AI inbox-triage agent integrated with Outlook, Teams, OneDrive, and Copilot to draft context-aware replies (in testing), and supporting SAP MIRO invoice-posting automation workflows.</p>
+
+            <button type="button" class="case-toggle" aria-expanded="false">Open the case</button>
+            <div class="case-drawer">
+              <div class="case-inner">
+                <div class="case-cols">
+                  <div><h3>Abhiyanta (Pune)</h3><p>Nov 2026 – Present · AI Team intern + SAP Certified – Joule Studio Developer (Dec 2026–Dec 2027).</p></div>
+                  <div><h3>Shamgar (Chennai)</h3><p>Nov 2025 – Apr 2026 · EMG/EEG dashboard (~40% faster reporting), 91% RF model, 200+ records automated.</p><a class="case-link" href="https://github.com/vedashri756/ds-ml-projects-internship-" target="_blank" rel="noopener">Internship repo</a></div>
+                  <div><h3>Wikipedia Lambda</h3><p>HDFS, MapReduce, Pig, Spark SQL/RDD, HBase across 3.8 GB (3 high-risk accounts, 81–97% revert rate).</p><a class="case-link" href="https://github.com/vedashri756/wikipedia-edit-analytics" target="_blank" rel="noopener">Lambda repo</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-artifact number-wall">
+            <div><span class="wn">500k+</span><span>Wikipedia edits profiled</span></div>
+            <div><span class="wn">91%</span><span>Random Forest + SMOTE accuracy</span></div>
+            <div><span class="wn">~40%</span><span>faster EMG/EEG reporting</span></div>
+            <div><span class="wn">200+</span><span>records verified (~60% less effort)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER VI · 11:45 PM (Midnight Obsidian & Alert Red #E5484D)
+           ================================================================= -->
+      <section class="chapter twist-chapter" id="scene-twist"
+               data-bg="#121013" data-fg="#EEE7DC" data-soft="#A69C94" data-ac="#E5484D" data-surface="#1B181C" data-dark="1"
+               data-clock="11:45 pm, midnight"
+               data-narrator="Near midnight, I write down what broke — and why it changed.">
+        <div class="chapter-inner">
+          <span class="chapter-stamp twist-stamp">11:45 pm · Midnight · The twist</span>
+          <h2 class="chapter-title twist-title">Where it broke</h2>
+          <p class="story-stakes">Alert red appears only in this room. Honest engineering keeps receipts of every wrong assumption alongside what replaced it.</p>
+
+          <div class="twist-list">
+            <article class="twist-item">
+              <div><strong>What broke</strong><p>First-digit Benford’s Law flagged regular election results across five Indian states as anomalous.</p></div>
+              <div><strong>Why</strong><p>Constituency turnout caps structurally compress leading digits, breaking the unbounded growth assumption.</p></div>
+              <div><strong>What changed</strong><p>Switched to second-digit Chi-square and Mean Absolute Deviation tests per Mebane (2006), confirming regularity.</p></div>
+            </article>
+            <article class="twist-item">
+              <div><strong>What broke</strong><p>Static debt-to-income underwriting stalled at 0.58 ROC-AUC on real checking histories.</p></div>
+              <div><strong>Why</strong><p>Monthly averages erase payout dry spells, anchor-client concentration, and balance drawdowns.</p></div>
+              <div><strong>What changed</strong><p>Built 19 zero-leakage point-in-time volatility features and calibrated XGBoost, rising to 0.87 ROC-AUC.</p></div>
+            </article>
+            <article class="twist-item">
+              <div><strong>What broke</strong><p>Asking a language model to verify scanned balance-sheet sums risked silent arithmetic mismatches.</p></div>
+              <div><strong>Why</strong><p>Probabilistic decoding handles messy layouts cleanly yet cannot guarantee exact accounting identities.</p></div>
+              <div><strong>What changed</strong><p>Separated schema-constrained extraction (with page citations) from deterministic Python checks enforcing Assets = Liabilities + Equity.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
     </div>
+
+    <!-- =================================================================
+         EPILOGUE · 12:30 AM — ASK THE DOT & CLOSE
+         ================================================================= -->
+    <section class="chapter epilogue-chapter" id="act-three"
+             data-bg="#0B0B0F" data-fg="#F2ECE2" data-soft="#A89F97" data-ac="#DCAD7E" data-surface="#14141A" data-dark="1"
+             data-clock="12:30 am, after midnight"
+             data-narrator="Now the day is yours to question.">
+      <div class="chapter-inner">
+        <span class="chapter-stamp">12:30 am · Epilogue</span>
+        <h2 class="chapter-title">Now it is yours to question.</h2>
+
+        <div class="ask-box">
+          <div class="ask-history" id="askHistory" aria-live="polite">
+            <p class="ask-reply">Ask about my Abhiyanta work, RunwayIQ, Urban Triage, AegisChain, Shamgar internship, or SAP Joule Studio certification.</p>
+          </div>
+          <div class="ask-sugs">
+            <button type="button" class="ask-sug" data-q="What are you building at Abhiyanta right now?">Abhiyanta role</button>
+            <button type="button" class="ask-sug" data-q="How did RunwayIQ outperform DTI?">RunwayIQ vs. DTI</button>
+            <button type="button" class="ask-sug" data-q="What certifications and degrees do you hold?">Certifications &amp; education</button>
+          </div>
+          <form class="ask-form" id="askForm">
+            <label for="askInput" class="sr-only">Ask a question</label>
+            <input type="text" id="askInput" class="ask-input" placeholder="Ask about any project, metric, or skill…" autocomplete="off">
+            <button type="submit" class="ask-btn">Ask</button>
+          </form>
+        </div>
+
+        <div class="close-links-row">
+          <a href="mailto:vedashridhaneshwar@gmail.com" class="close-email" id="closeEmail">vedashridhaneshwar@gmail.com</a>
+          <p class="copy-note" id="copyNote">Available for Data Science, AI/ML Engineering, and PGET roles.</p>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-links">
+            <a href="https://www.linkedin.com/in/vedashri-dhaneshwar-ba6838367" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/vedashri756" target="_blank" rel="noopener">GitHub</a>
+            <a href="assets/resume.pdf" download="Vedashri Dhaneshwar - Resume.pdf">Résumé</a>
+            <a href="https://benford-election-auditor.streamlit.app/" target="_blank" rel="noopener">Benford Auditor</a>
+            <a href="https://flipcourt.onrender.com/" target="_blank" rel="noopener">FlipCourt</a>
+          </div>
+          <span>Vedashri Dhaneshwar · Pune &amp; Chennai</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Bottom Narrator Bar -->
+  <div class="narrator-bar" id="narratorBar">
+    <p id="narratorLine" aria-live="polite">I turn one raw signal into a decision you can trust.</p>
   </div>
-</div>
 
-<main>
-
-  <section id="about">
-    <div class="section-head">
-      <span class="section-num mono">§ 01</span>
-      <h2 class="section-title">About</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p>I came into data science through a B.Sc. in Statistics, which means my instinct on any model is to ask what the confidence interval looks like before I ask what the accuracy is. Most of my projects sit at that intersection — deep learning and big data pipelines built on top of hypothesis testing, goodness-of-fit, and a healthy suspicion of numbers that look too clean.</p>
-        <p>Recent work spans a BERT-based cognitive load predictor, a Hadoop/Spark pipeline processing 500,000+ Wikipedia edits, and a statistical audit of five state assembly elections using Benford's Law — the kind of project that only makes sense if you actually understand why the naive version of the test is wrong.</p>
-        <p>Currently looking for Data Scientist / Data Analyst internship roles where "let's check that against a null hypothesis" is a normal thing to say in a meeting.</p>
-      </div>
-      <div class="stat-block">
-        <div class="stat reveal">
-          <div class="stat-num">8.54</div>
-          <div class="stat-label">M.SC. CGPA (IN PROGRESS) · VIT CHENNAI</div>
-        </div>
-        <div class="stat reveal">
-          <div class="stat-num">8.27</div>
-          <div class="stat-label">B.SC. STATISTICS CGPA</div>
-        </div>
-        <div class="stat reveal">
-          <div class="stat-num">4</div>
-          <div class="stat-label">SHIPPED PROJECTS, DEPLOYED END-TO-END</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="section-head">
-      <span class="section-num mono">§ 02</span>
-      <h2 class="section-title">Skills</h2>
-    </div>
-    <div class="reveal">
-      <div class="skill-row">
-        <div class="skill-name">Statistical Analysis</div>
-        <div class="skill-tags">
-          <span class="tag">Hypothesis Testing</span><span class="tag">MLE</span><span class="tag">Confidence Intervals</span><span class="tag">Non-Parametric Methods</span><span class="tag">EDA</span>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="skill-name">ML &amp; NLP</div>
-        <div class="skill-tags">
-          <span class="tag">PyTorch</span><span class="tag">BERT / HuggingFace</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SMOTE</span><span class="tag">Feature Engineering</span>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="skill-name">Big Data</div>
-        <div class="skill-tags">
-          <span class="tag">Hadoop / HDFS</span><span class="tag">MapReduce</span><span class="tag">Spark SQL &amp; RDD</span><span class="tag">Pig</span><span class="tag">HBase</span><span class="tag">Lambda Architecture</span>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="skill-name">Deployment &amp; Tools</div>
-        <div class="skill-tags">
-          <span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">HuggingFace Spaces</span><span class="tag">Git</span><span class="tag">Power BI</span><span class="tag">Plotly</span>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="skill-name">Languages</div>
-        <div class="skill-tags">
-          <span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="section-head">
-      <span class="section-num mono">§ 03</span>
-      <h2 class="section-title">Experience</h2>
-    </div>
-    <div class="exp-card reveal">
-      <div class="exp-head">
-        <div class="exp-role">Data Science Intern</div>
-        <div class="exp-date">Nov 2025 – Apr 2026</div>
-      </div>
-      <div class="exp-org">Shamgar Software Solutions Pvt. Ltd., Chennai</div>
-      <ul class="exp-list">
-        <li>Built a Random Forest crop recommendation classifier across 22 features, using EDA, feature engineering, and SMOTE class balancing to reach 91% accuracy and cut feature noise by ~30%.</li>
-        <li>Developed a Streamlit + Power BI dashboard for prosthetic performance analysis from EMG/EEG signals, cutting reporting time ~40% for 3 internal teams.</li>
-        <li>Standardized 3 inconsistent database schema formats and documented ETL procedures adopted by the engineering team.</li>
-        <li>Automated credential verification for 200+ employee records using Python regex and fuzzy matching, cutting manual effort ~60% and flagging 14 data inconsistencies for HR.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="section-head">
-      <span class="section-num mono">§ 04</span>
-      <h2 class="section-title">Projects</h2>
-    </div>
-
-    <div class="fig-card reveal">
-      <div class="fig-top">
-        <div>
-          <span class="fig-caption">FIG. A — DEEP LEARNING · NLP</span>
-          <h3 class="fig-title">Cognitive Load Predictor</h3>
-          <div class="fig-stack">
-            <span class="tag">PyTorch</span><span class="tag">BERT</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">HuggingFace Spaces</span>
-          </div>
-        </div>
-        <div class="fig-metric">
-          <div class="num">0.81</div>
-          <div class="lab">R² SCORE</div>
-        </div>
-      </div>
-      <div class="fig-body">
-        <p>A BERT + PyTorch regression pipeline that chunks video transcripts into configurable time windows (15–120s) and predicts cognitive difficulty per segment from 768-dimensional BERT embeddings. Exposed through a FastAPI <code>/predict</code> endpoint, paired with a Streamlit frontend rendering an interactive Plotly chart of difficulty over time, with summary metrics and JSON export. Deployed end-to-end on HuggingFace Spaces.</p>
-        <div class="fig-links">
-          <a href="https://github.com/vedashri756/cognitive-load-predictor" target="_blank" rel="noopener">Code →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="fig-card reveal">
-      <div class="fig-top">
-        <div>
-          <span class="fig-caption">FIG. B — BIG DATA</span>
-          <h3 class="fig-title">Wikipedia Edit Analytics &amp; Vandalism Detection</h3>
-          <div class="fig-stack">
-            <span class="tag">Hadoop</span><span class="tag">MapReduce</span><span class="tag">Spark SQL &amp; RDD</span><span class="tag">Pig</span><span class="tag">HBase</span>
-          </div>
-        </div>
-        <div class="fig-metric">
-          <div class="num">500K+</div>
-          <div class="lab">EDITS PROFILED</div>
-        </div>
-      </div>
-      <div class="fig-body">
-        <p>Profiled 500,000+ edits across a 3.8&nbsp;GB dataset (30,765 articles) to flag 3 suspicious accounts (81–97% revert rate) and surface 463 extreme-contention articles by contention tier. Designed and built the underlying Lambda Architecture — HDFS, dual MapReduce, Pig cleaning, Spark SQL, and a Python HBase serving layer — to make the detection pipeline reproducible at scale.</p>
-        <div class="fig-links">
-          <a href="https://github.com/vedashri756/wikipedia-edit-analytics" target="_blank" rel="noopener">Code →</a>
-        </div> — STATISTICS · FORENSIC ANALYTICS</span>
-          <h3 class="fig-title">Benford's Law Election Audit</h3>
-          <div class="fig-stack">
-            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">SciPy</span><span class="tag">Streamlit</span>
-          </div>
-        </div>
-        <div class="fig-metric">
-          <div class="num">5</div>
-          <div class="lab">STATES AUDITED</div>
-        </div>
-      </div>
-      <div class="fig-body">
-        <p>A statistical auditing pipeline applying Benford's Law to candidate-level vote totals across five Indian state assembly elections (Assam, Kerala, Puducherry, Tamil Nadu, West Bengal). Compared first- vs. second-digit conformity using Chi-square goodness-of-fit and Mean Absolute Deviation tests — showing first-digit tests are structurally invalid at the constituency level (turnout caps distort the leading digit), while second-digit tests confirmed statistical regularity across all five states, in line with peer-reviewed forensic methodology (Mebane, 2006).</p>
-        <div class="fig-links">
-          <a href="https://github.com/vedashri756/benford-election-auditor" target="_blank" rel="noopener">Code →</a>
-          <a href="https://benford-election-auditor.streamlit.app/" target="_blank" rel="noopener">Live dashboard →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="fig-card reveal">
-      <div class="fig-top">
-        <div>
-          <span class="fig-caption">FIG. D — ML · CLOUD COMPUTING · TEAM PROJECT</span>
-          <h3 class="fig-title">Cloud Cost Optimization Expert System</h3>
-          <div class="fig-stack">
-            <span class="tag">XGBoost</span><span class="tag">NetworkX</span><span class="tag">Streamlit</span><span class="tag">AWS/GCP Billing Data</span>
-          </div>
-        </div>
-        <div class="fig-metric">
-          <div class="num">0.95</div>
-          <div class="lab">R² SCORE</div>
-        </div>
-      </div>
-      <div class="fig-body">
-        <p>An XGBoost regression model predicting daily multi-cloud costs (compute, storage, transfer) on AWS CUR/GCP billing-style data, reaching R² &gt; 0.95 and MAE ≈ $0.59. Paired with a rule-based expert system for VM rightsizing, spot-instance usage, and storage-tier recommendations, plus a NetworkX graph optimizer for cross-region migration analysis — all surfaced through a Streamlit UI.</p>
-        <div class="fig-links">
-          <span class="mono" style="font-size:12.5px; color: var(--paper-dim); opacity:0.75;">Repo pending — team project, publishing soon</span>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <section id="education">
-    <div class="section-head">
-      <span class="section-num mono">§ 05</span>
-      <h2 class="section-title">Education &amp; Certifications</h2>
-    </div>
-    <div class="reveal">
-      <div class="edu-row">
-        <div>
-          <div class="edu-school">Vellore Institute of Technology, Chennai</div>
-          <div class="edu-deg">M.Sc. Data Science (Pursuing) · CGPA 8.54</div>
-        </div>
-        <div class="edu-date">2025 – 2027</div>
-      </div>
-      <div class="edu-row">
-        <div>
-          <div class="edu-school">Government College of Arts and Science, Maharashtra</div>
-          <div class="edu-deg">B.Sc. Statistics · CGPA 8.27</div>
-        </div>
-        <div class="edu-date">2022 – 2025</div>
-      </div>
-    </div>
-
-    <ul class="cert-list reveal" style="margin-top:32px;">
-      <li>J.P. Morgan Quantitative Research (Forage)</li>
-      <li>IBM Machine Learning for Data Science</li>
-      <li>TCS GenAI-Powered Data Analytics (Forage)</li>
-      <li>Technical Coordinator, Agentic AI Workshop, VIT Chennai (2025) — led hands-on sessions for 50+ participants</li>
-    </ul>
-  </section>
-
-</main>
-
-<footer id="contact">
-  <div class="footer-inner">
-    <div class="footer-cta">
-      <h2>Let's talk about your data.</h2>
-    </div>
-    <div class="footer-links">
-      <a href="mailto:vedashridhaneshwar@gmail.com">vedashridhaneshwar@gmail.com</a>
-      <a href="tel:+919422209885">+91 94222 09885</a>
-      <a href="https://github.com/vedashri756" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/vedashri-dhaneshwar-ba6838367" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-  <div class="footer-meta">
-    <span>Chennai, India</span>
-    <span>Vedashri Dhaneshwar © 2026</span>
-  </div>
-</footer>
-
-<script>
-  // Real Benford's Law first-digit theoretical distribution
-  const benford = [
-    {d:1, p:30.1}, {d:2, p:17.6}, {d:3, p:12.5}, {d:4, p:9.7}, {d:5, p:7.9},
-    {d:6, p:6.7}, {d:7, p:5.8}, {d:8, p:5.1}, {d:9, p:4.6}
-  ];
-  const chart = document.getElementById('benfordChart');
-  const maxP = Math.max(...benford.map(b => b.p));
-  benford.forEach(b => {
-    const col = document.createElement('div');
-    col.className = 'bar-col';
-    col.innerHTML = `
-      <span class="bar-pct">${b.p}%</span>
-      <div class="bar" data-height="${(b.p / maxP) * 100}"></div>
-      <span class="bar-digit">${b.d}</span>
-    `;
-    chart.appendChild(col);
-  });
-
-  // animate bars in on load
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.addEventListener('load', () => {
-    document.querySelectorAll('.bar').forEach((bar, i) => {
-      const h = bar.getAttribute('data-height');
-      if (prefersReduced){
-        bar.style.height = h + '%';
-      } else {
-        setTimeout(() => { bar.style.height = h + '%'; }, 120 + i * 70);
-      }
-    });
-  });
-
-  // scroll reveal
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
-
+  <script src="script.js" defer></script>
 </body>
 </html>
